@@ -1,5 +1,8 @@
 const STORAGE_KEY = 'stride_api_base_url';
-const ENV_DEFAULT = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+const rawEnvUrl = import.meta.env.VITE_API_BASE_URL;
+const ENV_DEFAULT = (
+  rawEnvUrl !== undefined ? rawEnvUrl : import.meta.env.DEV ? 'http://localhost:3000' : ''
+).replace(/\/+$/, '');
 
 export function getApiBaseUrl() {
   try {
