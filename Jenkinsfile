@@ -6,8 +6,7 @@ pipeline {
         AWS_ACCOUNT_ID    = '033177021283'
         ECR_REPO          = 'stride-copilot-ui'
         ECS_CLUSTER       = 'stride-copilot-ui-Cluster'
-        ECS_SERVICE       = 'stride-copilot-ui-service-kwb9am3k'
-        VITE_API_BASE_URL = ''
+        ECS_SERVICE       = 'stride-copilot-ui-service'
         IMAGE_URI         = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}:latest"
     }
 
@@ -20,7 +19,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh "docker build --build-arg VITE_API_BASE_URL=${VITE_API_BASE_URL} -t ${ECR_REPO}:latest ."
+                sh "docker build --build-arg VITE_API_BASE_URL='${env.VITE_API_BASE_URL ?: ''}' -t ${ECR_REPO}:latest ."
                 sh "docker tag ${ECR_REPO}:latest ${IMAGE_URI}"
             }
         }
