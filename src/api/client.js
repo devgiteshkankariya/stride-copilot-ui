@@ -29,7 +29,11 @@ export function setApiBaseUrl(url) {
 
 async function request(path, options = {}) {
   const baseUrl = getApiBaseUrl();
-  const res = await fetch(`${baseUrl}${path}`, {
+  // During local Vite dev, route default /api requests through Vite's server proxy to avoid CORS issues.
+  const useDevProxy = import.meta.env.DEV && baseUrl === ENV_DEFAULT;
+  const targetUrl = useDevProxy ? path : `${baseUrl}${path}`;
+
+  const res = await fetch(targetUrl, {
     headers: {
       'Content-Type': 'application/json',
       ...(options.headers || {}),

@@ -69,9 +69,10 @@ const BRANDS = [
 ];
 const EVENT_TYPES = ['', 'Festival', 'National Holiday', 'Seasonal', 'Regular'];
 const MODELS = [
-  { value: '', label: 'Auto (gemini-4-hydrogen + fallback)' },
+  { value: '', label: 'Auto (gemini-3.5-flash-lite + fallback)' },
+  { value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite (Fast)' },
+  { value: 'gemini-3.1-flash-lite', label: 'gemini-3.1-flash-lite (Fastest)' },
   { value: 'gemini-4-hydrogen', label: 'gemini-4-hydrogen' },
-  { value: 'gemini-3.5-flash-lite', label: 'gemini-3.5-flash-lite' },
   { value: 'gemini-4-argon', label: 'gemini-4-argon' },
 ];
 
