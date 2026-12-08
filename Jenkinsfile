@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        AWS_REGION        = 'ap-southeast-2'
-        AWS_ACCOUNT_ID    = '033177021283'
+        AWS_REGION        = 'ap-souast-2'
+        AWS_ACCOUNT_ID    = ''
         ECR_REPO          = 'stride-copilot-ui'
         ECS_CLUSTER       = 'stride-copilot-ui-Cluster'
         ECS_SERVICE       = 'stride-copilot-ui-service'
